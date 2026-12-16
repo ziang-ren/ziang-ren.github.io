@@ -114,6 +114,7 @@
   .profile .email, .profile .role small { color: rgba(250,214,204,.78) !important; }   /* blush, a touch softer */
   .profile .role, .profile li a { color: var(--blush) !important; }
   .profile .role { border-top-color: rgba(250,214,204,.3) !important; }
+  .profile .role .crown { height: .85em; width: auto; margin-left: .35em; vertical-align: -.05em; }
   .avatar { aspect-ratio: 4/5; border-radius: 3px; overflow: hidden; background: linear-gradient(160deg, #fad6cc, #a7b5d2 45%, #4a6a94);
     display: grid; place-items: center; color: rgba(255,255,255,.9); font: 300 64px var(--display); }
   .avatar img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 0%; display: block; }  /* photo.jpg is pre-cropped to leave a small gap above the hair */
@@ -166,7 +167,9 @@
   .timeline li { position: relative; display: grid; grid-template-columns: 170px 1fr; gap: 20px; padding: 18px 0; }
   .timeline li::before { content: ""; position: absolute; left: -34px; top: 27px; width: 11px; height: 11px; border-radius: 50%; background: var(--blush); border: 2px solid var(--navy); }
   .timeline .when { font: 500 12px/2.2 var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+  .timeline .when .where { display: block; line-height: 1.6; color: var(--muted); opacity: .8; }
   .timeline h4 { margin: 0; font: 500 20px/1.35 var(--display); }
+  .timeline h4 .org-logo { width: 1.15em; height: .95em; object-fit: contain; object-position: center; margin-right: .5em; vertical-align: -.1em; }
   .timeline p { margin: 2px 0 0; color: var(--muted); font-size: 15px; }
 
   /* Skills — dark taupe block */
@@ -177,6 +180,7 @@
   .misc dt, .misc dd { padding: 16px 0; border-top: 1px solid rgba(238,242,248,.18); }
   .misc dt { font: 500 12px/1.9 var(--mono); text-transform: uppercase; letter-spacing: .12em; color: var(--blush); }
   .misc dd { margin: 0; }
+  .misc-text { max-width: 760px; margin: 0; font-size: 17px; line-height: 1.75; color: #eef2f8; }
 
   /* Contact — back to clay */
   #contact { background: var(--blush); }
@@ -188,7 +192,7 @@
 
   @media (max-width: 900px) {
     nav.bar { grid-template-columns: 1fr auto; padding: 0 20px; height: 64px; }
-    nav ul { grid-column: 1 / -1; grid-row: 2; gap: 22px; overflow-x: auto; scrollbar-width: none; padding-bottom: 10px; }
+    nav ul, nav.bar > ul { grid-column: 1 / -1; grid-row: 2; gap: 20px; overflow-x: auto; scrollbar-width: none; padding-bottom: 10px; justify-self: stretch; }
     nav ul a { white-space: nowrap; font-size: 14px; }
     nav.bar { height: auto; padding-top: 14px; row-gap: 8px; }
     .nav-cta .plain { display: none; }
@@ -247,10 +251,10 @@
       <li><a href="#news">News</a></li>
       <li><a href="#publications">Publications</a></li>
       <li><a href="#experience">Experience</a></li>
+      <li><a href="Ziang_Ren_Resume.pdf" target="_blank" rel="noopener">Resume</a></li>
       <li><a href="#misc">Misc</a></li>
     </ul>
     <div class="nav-cta">
-      <a class="plain" href="Ziang_Ren_Resume.pdf" target="_blank" rel="noopener">Resume</a>
       <a class="plain" href="https://www.linkedin.com/in/lexren">LinkedIn</a>
       <a class="plain" href="https://github.com/Rennylex">GitHub</a>
       <a class="btn" href="#contact">Contact&nbsp;→</a>
@@ -274,7 +278,7 @@
         <div class="email">ziang.ren@columbia.edu</div>
         <div class="role">
           <small>CS Ph.D. Student · Aug 2024 – Present</small>
-          Columbia University
+          Columbia University <img class="crown" src="images/logos/columbia-crown.png" alt="" aria-hidden="true">
         </div>
         <ul>
           <li><a href="https://www.linkedin.com/in/lexren">LinkedIn</a></li>
@@ -338,30 +342,6 @@
     </article>
 
     <article class="pub">
-      <div class="thumb fig"><img src="images/efflex.jpg" alt="Efflex teaser figure" loading="lazy"></div>
-      <div>
-        <h3>Efflex: Efficient and Flexible Pipeline for Spatio-Temporal Trajectory Graph Modeling and Representation Learning</h3>
-        <p class="authors">Ming Cheng, Ziyi Zhou, Bowen Zhang, Ziyu Wang, Jiaqi Gan, <b>Zi-Ang Ren</b>, et al.</p>
-        <span class="venue">CVPR 2024 Workshops</span>
-        <span class="links"><a href="https://openaccess.thecvf.com/content/CVPR2024W/SG2RL/html/Cheng_Efflex_Efficient_and_Flexible_Pipeline_for_Spatio-Temporal_Trajectory_Graph_Modeling_CVPRW_2024_paper.html">Paper</a><a href="https://arxiv.org/abs/2404.12400">arXiv</a></span>
-        <p class="note">Learning from huge volumes of GPS trajectories is accurate but slow. Efflex links trajectories into a graph with a multi-scale nearest-neighbour step and embeds them with a lightweight graph network, extracting embeddings up to 36× faster with state-of-the-art results on Porto and Geolife.</p>
-      </div>
-      <div class="num">02</div>
-    </article>
-
-    <article class="pub">
-      <div class="thumb fig cover"><img src="images/active-exposure.jpg" alt="Visual fiducial marker in the field" loading="lazy"></div>
-      <div>
-        <h3>Improving the Perception of Visual Fiducial Markers in the Field Using Adaptive Active Exposure Control</h3>
-        <p class="authors"><b>Zi-Ang Ren</b>, Samuel Lensgraf, Alberto Quattrini Li</p>
-        <span class="venue">ISER 2023 · Oral</span> <span class="venue">NECV 2023 · Oral</span>
-        <span class="links"><a href="https://doi.org/10.1007/978-3-031-63596-0_24">Paper</a><a href="https://arxiv.org/abs/2404.12055">arXiv</a></span>
-        <p class="note">Robots locate themselves underwater by reading visual markers, but murky, shifting light often makes the markers unreadable. This work introduces an adaptive active exposure controller that tunes the camera for the marker itself: 15× faster than the prior active-exposure method, 10× more accurate localization, and 99% detection of moving targets in harsh light where other methods reach 0–29%.</p>
-      </div>
-      <div class="num">03</div>
-    </article>
-
-    <article class="pub">
       <div class="thumb fig"><img src="images/aocomm.gif" alt="Method animation: sound waves steer light in water to send bits" loading="lazy"></div>
       <div>
         <h3>Underwater Optical Backscatter Communications using Acousto-Optic Beam Steering</h3>
@@ -370,7 +350,19 @@
         <span class="links"><a href="https://doi.org/10.1145/3763289">Paper</a><a href="https://dartmouth-risc-lab.github.io/aocomm">Project</a></span>
         <p class="note">Underwater sensors can usually send only a few kbps. This work bounces light back with sound-steered optics, reaching about 0.66 Mbps at ≤1 μJ/bit, a 60× improvement over prior techniques.</p>
       </div>
-      <div class="num">04</div>
+      <div class="num">02</div>
+    </article>
+
+    <article class="pub">
+      <div class="thumb fig"><img src="images/active-exposure.gif" alt="Demo clips: an AUV holding station on a fiducial marker, and our exposure control versus baselines under bright light" loading="lazy"></div>
+      <div>
+        <h3>Improving the Perception of Visual Fiducial Markers in the Field Using Adaptive Active Exposure Control</h3>
+        <p class="authors"><b>Zi-Ang Ren</b>, Samuel Lensgraf, Alberto Quattrini Li</p>
+        <span class="venue">ISER 2023 · Oral</span> <span class="venue">NECV 2023 · Oral</span>
+        <span class="links"><a href="https://doi.org/10.1007/978-3-031-63596-0_24">Paper</a><a href="https://arxiv.org/abs/2404.12055">arXiv</a><a href="https://www.youtube.com/watch?v=5XBcN29iltI">Demo</a></span>
+        <p class="note">Robots locate themselves underwater by reading visual markers, but murky, shifting light often makes the markers unreadable. This work introduces an adaptive active exposure controller that tunes the camera for the marker itself: 15× faster than the prior active-exposure method, 10× more accurate localization, and 99% detection of moving targets in harsh light where other methods reach 0–29%.</p>
+      </div>
+      <div class="num">03</div>
     </article>
 
     <article class="pub">
@@ -381,6 +373,18 @@
         <span class="venue">IEEE T-FR 2025</span> <span class="venue">ICRA 2024 Workshop</span>
         <span class="links"><a href="https://doi.org/10.1109/TFR.2025.3602937">Paper</a><a href="https://arxiv.org/abs/2404.18411">arXiv</a><a href="https://mingijeong.github.io/projects/1_project">Project</a></span>
         <p class="note">Autonomous boats need to recognize what is around them on the water, but no multi-modal dataset existed for this. SeePerSea is the first dataset to pair camera and LiDAR data with labels for in-water objects, and benchmarks state-of-the-art detectors on it to set a baseline for surface-vehicle perception.</p>
+      </div>
+      <div class="num">04</div>
+    </article>
+
+    <article class="pub">
+      <div class="thumb fig"><img src="images/efflex.jpg" alt="Efflex teaser figure" loading="lazy"></div>
+      <div>
+        <h3>Efflex: Efficient and Flexible Pipeline for Spatio-Temporal Trajectory Graph Modeling and Representation Learning</h3>
+        <p class="authors">Ming Cheng, Ziyi Zhou, Bowen Zhang, Ziyu Wang, Jiaqi Gan, <b>Zi-Ang Ren</b>, et al.</p>
+        <span class="venue">CVPR 2024 Workshops</span>
+        <span class="links"><a href="https://openaccess.thecvf.com/content/CVPR2024W/SG2RL/html/Cheng_Efflex_Efficient_and_Flexible_Pipeline_for_Spatio-Temporal_Trajectory_Graph_Modeling_CVPRW_2024_paper.html">Paper</a><a href="https://arxiv.org/abs/2404.12400">arXiv</a></span>
+        <p class="note">Learning from huge volumes of GPS trajectories is accurate but slow. Efflex links trajectories into a graph with a multi-scale nearest-neighbour step and embeds them with a lightweight graph network, extracting embeddings up to 36× faster with state-of-the-art results on Porto and Geolife.</p>
       </div>
       <div class="num">05</div>
     </article>
@@ -426,22 +430,19 @@
   <section class="panel" id="experience">
     <div class="sec-head"><div><span class="eyebrow">03 — Path</span><h2>Education &amp; <em>Experience</em></h2></div><svg class="motif" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M6 46c10 0 10-28 20-28s10 28 20 28 6-14 12-14"/><circle cx="6" cy="46" r="3" fill="currentColor"/><circle cx="26" cy="18" r="3" fill="currentColor"/><circle cx="46" cy="46" r="3" fill="currentColor"/></svg></div>
     <ul class="timeline">
-      <li><div class="when">Aug 2024 – Present</div><div><h4>Columbia University</h4><p>Ph.D. in Computer Science · Presidential Fellowship · New York, NY</p></div></li>
-      <li><div class="when">Jun – Aug 2026</div><div><h4>LightThought LLC — Research Engineering Intern</h4><p>Built a multi-camera vision system for dark, murky underwater scenes, from embedded hardware to image capture. Every camera fires on the same frame, so the footage could feed straight into downstream applications, and an adaptive exposure algorithm keeps details visible in low-light, scattering water.</p></div></li>
-      <li><div class="when">Jun – Sep 2023</div><div><h4>United Imaging Intelligence, America — SWE Intern</h4><p>Helped build a platform that lets doctors examine patients remotely through a robot. Added gesture, voice and live-camera controls and 3D rendering of medical scans, made scan loading 6× faster, and helped project the 3D view back onto the patient’s body.</p></div></li>
-      <li><div class="when">Aug 2022 – Jun 2024</div><div><h4>Dartmouth College</h4><p>M.S. in Computer Science · Hopkins Art Integration Grant · Hanover, NH</p></div></li>
-      <li><div class="when">Jun – Aug 2021</div><div><h4>SF Express — ML / SWE Intern</h4><p>Built an automatic restocking tool with L’Oréal that plans how much of each product to reorder; Lancôme piloted it with positive feedback. Raised the demand-forecast accuracy from 64% to 74% and deployed the full data-to-model pipeline on Azure.</p></div></li>
-      <li><div class="when">Sep 2018 – Jun 2022</div><div><h4>Nanjing University of Posts and Telecommunications</h4><p>B.E. in Electronic Information Engineering · Ranked 1st of 300 · National Scholarship, Ministry of Education of the People’s Republic of China</p></div></li>
+      <li><div class="when">Aug 2024 – Present</div><div><h4><img class="org-logo" src="images/logos/columbia-crown-blue.png" alt="" aria-hidden="true">Columbia University</h4><p>Ph.D. in Computer Science · Presidential Fellowship · New York, NY</p></div></li>
+      <li><div class="when">Jun – Aug 2026<span class="where">New York, NY</span></div><div><h4><img class="org-logo" src="images/logos/lightthought.png" alt="" aria-hidden="true">LightThought LLC — Research Engineering Intern</h4><p>Built a multi-camera vision system for dark, murky underwater scenes, from embedded hardware to image capture. Every camera fires on the same frame, so the footage could feed straight into downstream applications, and an adaptive exposure algorithm keeps details visible in low-light, scattering water.</p></div></li>
+      <li><div class="when">Jun – Sep 2023<span class="where">Boston, MA</span></div><div><h4><img class="org-logo" src="images/logos/united-imaging.png" alt="" aria-hidden="true">United Imaging Intelligence, America — SWE Intern</h4><p>Helped build a platform that lets doctors examine patients remotely through a robot. Added gesture, voice and live-camera controls and 3D rendering of medical scans, made scan loading 6× faster, and helped project the 3D view back onto the patient’s body.</p></div></li>
+      <li><div class="when">Aug 2022 – Jun 2024</div><div><h4><img class="org-logo" src="images/logos/dartmouth-pine.png" alt="" aria-hidden="true">Dartmouth College</h4><p>M.S. in Computer Science · Hopkins Art Integration Grant · Hanover, NH</p></div></li>
+      <li><div class="when">Jun – Aug 2021<span class="where">Shanghai, China</span></div><div><h4><img class="org-logo" src="images/logos/sf-express.png" alt="" aria-hidden="true">SF Express — ML / SWE Intern</h4><p>Built an automatic restocking tool with L’Oréal that plans how much of each product to reorder; Lancôme piloted it with positive feedback. Raised the demand-forecast accuracy from 64% to 74% and deployed the full data-to-model pipeline on Azure.</p></div></li>
+      <li><div class="when">Sep 2018 – Jun 2022</div><div><h4><img class="org-logo" src="images/logos/njupt.png" alt="" aria-hidden="true">Nanjing University of Posts and Telecommunications</h4><p>B.E. in Electronic Information Engineering · Ranked 1st of 300 · National Scholarship, Ministry of Education of the People’s Republic of China</p></div></li>
     </ul>
   </section>
 
   <!-- ===== Misc ===== -->
   <section class="panel" id="misc">
-    <div class="sec-head"><div><span class="eyebrow">04 — Off the clock</span><h2>Misc</h2></div><svg class="motif" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="18" cy="20" r="6"/><rect x="38" y="14" width="14" height="14" rx="1"/><path d="M12 50l8-12 8 12z"/><path d="M40 44h12M46 38v12"/></svg></div>
-    <!-- Add rows as <dt>Label</dt><dd>Text</dd> -->
-    <dl class="misc">
-      <dt>Coming soon</dt><dd>A few things I do outside research.</dd>
-    </dl>
+    <div class="sec-head"><div><span class="eyebrow">04 — Off the clock</span><h2>Misc</h2></div><svg class="motif" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M32 3c1.5 0 1.5 3 1.5 5v13L32 24l-1.5-3V8c0-2 0-5 1.5-5z"/><path d="M30.5 11 20 16v1.5l10.5-2.5M33.5 11 44 16v1.5l-10.5-2.5"/><path d="M30.5 20.5 26.5 23v1l5.5-1.5 5.5 1.5v-1l-4-2.5"/><rect x="6" y="38" width="22" height="15" rx="2"/><path d="M12 38l2-3h6l2 3"/><circle cx="17" cy="45.5" r="4.5"/><circle cx="24.5" cy="41.2" r=".6"/><rect x="37" y="40" width="21" height="15" rx="2"/><path d="M43 40v-3a1 1 0 0 1 1-1h7a1 1 0 0 1 1 1v3M43 40v15M52 40v15"/></svg></div>
+    <p class="misc-text">Outside the lab, I’m usually behind a camera (I love filming at the airshow!). I also paint, play the piano, and spend more hours than I’d like to admit in flight simulators. I love exploring places I’ve never been, and my biggest dream is to go deep diving one day.</p>
   </section>
 
   <!-- ===== Contact ===== -->
