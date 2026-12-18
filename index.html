@@ -39,6 +39,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;1,9..144,300;1,9..144,400&display=swap" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400&text=%E4%BB%BB%E5%AD%90%E6%98%82&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=LXGW+WenKai+TC&text=%E9%A3%9B%E3%81%B9%E9%A3%9E%E5%90%A7&display=swap" rel="stylesheet">   <!-- LXGW WenKai, only the four motto characters -->
 <style>
   /* ============ Palette: warm, low-saturation blocks ============ */
   :root {
@@ -119,6 +120,8 @@
   .hero h1 { margin: 0; font: 400 clamp(46px, 7vw, 88px)/1 var(--display); letter-spacing: -.02em; }
   .hero h1 .zh { font-family: "Songti SC", STSong, "Noto Serif SC", SimSun, serif; font-weight: 400; font-size: .72em; letter-spacing: .06em; margin-left: .18em; white-space: nowrap; }
   .hero h1 small { display: block; margin-top: 10px; font: italic 300 .38em var(--display); color: rgba(30,49,88,.7); letter-spacing: 0; }
+  .hero h1 small .sep { font-style: normal; opacity: .45; margin: 0 .25em; }
+  .hero h1 small .cjk { font-style: normal; font-family: "LXGW WenKai TC", "Kaiti SC", STKaiti, KaiTi, serif; font-size: 1.05em; letter-spacing: .04em; }
   .hero .motto { margin: 26px 0 0; max-width: 680px; font: 400 19px/1.5 var(--sans); }
   .hero .motto-sub { margin: 6px 0 0; font: 500 13px var(--mono); letter-spacing: .02em; color: rgba(30,49,88,.7); }
   .hero-grid { display: grid; grid-template-columns: 300px 1fr; gap: 56px; margin-top: 56px; }  /* photo first */
@@ -317,7 +320,7 @@
 
   <!-- ===== Hero / About ===== -->
   <section class="panel hero">
-    <h1>Ziang &ldquo;Lex&rdquo; Ren <span class="zh" lang="zh-CN">任子昂</span><small>Aim high</small></h1>
+    <h1>Ziang &ldquo;Lex&rdquo; Ren <span class="zh" lang="zh-CN">任子昂</span><small>Fly high <span class="sep">|</span> <span class="cjk" lang="ja">飛べ</span> <span class="sep">|</span> <span class="cjk" lang="zh-CN">飞吧</span></small></h1>
     <p class="motto">Multimodal understanding · Representation learning · 3D vision &amp; Physics-informed learning</p>
     <p class="motto-sub">Ph.D. student in Computer Science at Columbia University</p>
 
