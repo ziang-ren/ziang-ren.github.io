@@ -160,6 +160,14 @@
   .pub .links a::after { content: " ↗"; }
   .pub .note { margin: 10px 0 0; font-size: 14px; color: var(--muted); }
   .pub .num { font: italic 300 28px var(--display); color: rgba(30,49,88,.28); text-align: right; }
+  /* Scroll focus: the publication nearest the middle of the screen grows slightly */
+  .pub .thumb, .pub > div:nth-child(2), .pub .num { transition: transform .6s cubic-bezier(.2,.7,.2,1), box-shadow .6s ease, color .6s ease; }
+  .pub > div:nth-child(2) { transform-origin: 0 50%; }
+  .pub.in-focus .thumb { transform: scale(1.07); }
+  .pub.in-focus .thumb.fig { box-shadow: 0 24px 44px -20px rgba(30,49,88,.75); }
+  .pub.in-focus > div:nth-child(2) { transform: scale(1.025); }
+  .pub.in-focus .num { color: var(--navy); transform: scale(1.1); }
+  @media (prefers-reduced-motion: reduce) { .pub .thumb, .pub > div:nth-child(2), .pub .num { transition: none; transform: none !important; } }
 
   /* Experience — oat block with a vertical timeline */
   #experience { background: var(--oat); }
@@ -208,6 +216,7 @@
     .pub { grid-template-columns: 1fr; gap: 14px; }
     .pub .thumb { max-width: 260px; }
     .pub .num { display: none; }
+    .pub.in-focus > div:nth-child(2) { transform: none; }
     .callout, .news li, .timeline li, .misc { grid-template-columns: 1fr; gap: 4px; }
     .misc dd { border-top: 0; padding-top: 0; }
     .sec-head .motif { width: 44px; height: 44px; }
@@ -473,6 +482,18 @@
     links.forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + id));
   }), { rootMargin: '-40% 0px -55% 0px' });
   document.querySelectorAll('main > section').forEach(s => io.observe(s));  // hero has no id -> 'top' (About)
+  // Publications: mark the one closest to the middle of the screen
+  const pubs = [...document.querySelectorAll('.pub')];
+  let pubTick = false;
+  const focusPub = () => {
+    pubTick = false;
+    const mid = innerHeight / 2; let best = null, bestD = Infinity;
+    pubs.forEach(p => { const r = p.getBoundingClientRect(); const d = Math.abs(r.top + r.height / 2 - mid);
+      if (r.bottom > innerHeight * .2 && r.top < innerHeight * .8 && d < bestD) { best = p; bestD = d; } });
+    pubs.forEach(p => p.classList.toggle('in-focus', p === best));
+  };
+  const queuePub = () => { if (!pubTick) { pubTick = true; requestAnimationFrame(focusPub); } };
+  addEventListener('scroll', queuePub, { passive: true }); addEventListener('resize', queuePub); focusPub();
 </script>
 <script src="fluid.js" defer></script>
 </body>
