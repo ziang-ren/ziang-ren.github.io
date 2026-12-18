@@ -63,6 +63,7 @@
     --gutter: max(24px, calc((100% - 1080px) / 2));
   }
   * { box-sizing: border-box; }
+  html { overflow-anchor: none; }   /* the Misc gallery grows while scrolling; keep the browser from re-anchoring the page */
   html { scroll-behavior: smooth; scroll-padding-top: 72px; }
   body { margin: 0; background: var(--sand); color: var(--ink); font: 16px/1.7 var(--sans); -webkit-font-smoothing: antialiased; }
   a { color: var(--accent); text-decoration-thickness: 1px; text-underline-offset: 3px; }
@@ -192,17 +193,18 @@
   .misc dd { margin: 0; }
   .misc-text { max-width: 760px; margin: 0; font-size: 17px; line-height: 1.75; color: #eef2f8; }
   /* Misc photo gallery */
-  .misc-strip { display: grid; grid-template-columns: repeat(6, 1fr); gap: 16px; margin-top: 72px; padding-bottom: 56px; }
-  .misc-strip figure { margin: 0; opacity: 0; transform: translateY(40px); transition: opacity .8s ease, transform .9s cubic-bezier(.2,.7,.2,1); transition-delay: calc(var(--i) * 90ms); }
+  .misc-strip { display: grid; grid-template-columns: repeat(6, 1fr); gap: 16px; --mt: 72px; padding-bottom: 56px; }
+  .misc-strip { position: relative; height: var(--hh, auto); margin-top: calc(var(--mt) * var(--r, 1)) !important; overflow: clip; overflow-clip-margin: 28px; }
+  .misc-strip figure { margin: 0; --a: 1; will-change: transform, opacity;
+    transform: translateY(calc(var(--dy, 0px) * var(--a) + (1 - var(--a)) * 70px)); opacity: var(--a); }
   .misc-strip figure:nth-child(even) { --dy: 56px; }
-  .misc-strip.shown figure { opacity: 1; transform: translateY(var(--dy, 0px)); }
   .misc-strip .frame, .misc-strip img { display: block; width: 100%; aspect-ratio: 2/3; height: auto; object-fit: cover; border-radius: 3px; transition: transform .5s cubic-bezier(.2,.7,.2,1), box-shadow .5s ease; }
   .misc-strip figure:hover img { transform: scale(1.04); box-shadow: 0 22px 40px -18px rgba(0,0,0,.6); }
   @media (max-width: 900px) {
-    .misc-strip { grid-template-columns: repeat(2, 1fr); gap: 14px; margin-top: 48px; padding-bottom: 36px; }
+    .misc-strip { grid-template-columns: repeat(2, 1fr); gap: 14px; --mt: 48px; padding-bottom: 36px; }
     .misc-strip figure:nth-child(even) { --dy: 36px; }
   }
-  @media (prefers-reduced-motion: reduce) { .misc-strip figure { opacity: 1; transform: none !important; transition: none; } }
+  @media (prefers-reduced-motion: reduce) { .misc-strip figure { --a: 1 !important; } }
 
   /* Contact — back to clay */
   #contact { background: var(--blush); }
@@ -514,9 +516,63 @@
   };
   const queuePub = () => { if (!pubTick) { pubTick = true; requestAnimationFrame(focusPub); } };
   addEventListener('scroll', queuePub, { passive: true }); addEventListener('resize', queuePub); focusPub();
-  // Misc gallery: fade the photos in when the strip scrolls into view
+  // Misc gallery: the navy block starts with just the paragraph; as you scroll, it stretches open
+  // and the photos slide up and fade in, left to right. Scrolling back up closes it again.
+  // Jumping here with the Misc link: the page lands on the closed block first, then the opening plays by itself.
   const strip = document.querySelector('.misc-strip');
-  if (strip) new IntersectionObserver((es, o) => es.forEach(e => { if (e.isIntersecting) { strip.classList.add('shown'); o.disconnect(); } }), { threshold: .15 }).observe(strip);
+  if (strip && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const figs = [...strip.children], misc = document.getElementById('misc'), text = misc.querySelector('.misc-text');
+    let tick = false, nat = 0, closedGap = 0;
+    let mode = location.hash === '#misc' ? 'jumping' : 'normal';   // normal | jumping | playing | open
+    let lastMove = performance.now(), jumpStart = lastMove, playStart = 0, landedAt = 0;
+    const PLAY_MS = 1400;
+    const measure = () => {
+      strip.style.removeProperty('--hh'); strip.style.setProperty('--r', 1); nat = strip.offsetHeight;          // full height of the open gallery
+      strip.style.setProperty('--hh', '0px'); strip.style.setProperty('--r', 0);
+      closedGap = misc.getBoundingClientRect().bottom - text.getBoundingClientRect().bottom;                    // text bottom -> navy bottom, closed
+    };
+    const ease = x => x * x * (3 - 2 * x);
+    const update = () => {
+      tick = false;
+      const now = performance.now(), vh = innerHeight, closedBottom = text.getBoundingClientRect().bottom + closedGap;
+      const cols = getComputedStyle(strip).gridTemplateColumns.split(' ').length;
+      // normal scrolling: stays closed until the navy block's bottom edge is just on screen, then stretches open
+      // over ~58% of a screen of scrolling, so it is fully open before the page ends
+      let r = Math.min(1, Math.max(0, (vh * .985 - closedBottom) / (vh * .58)));
+      if (mode === 'jumping') {                       // hold it closed until the jump has landed
+        r = 0;
+        const landTop = parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 0;
+        const atEnd = scrollY + vh >= document.documentElement.scrollHeight - 2;
+        const nearLanding = Math.abs(misc.getBoundingClientRect().top - landTop) < 24 || atEnd;   // the jump's slow last few pixels don't count
+        if (nearLanding && !landedAt) landedAt = now;
+        if ((landedAt && now - landedAt > 100) || now - lastMove > 160) { mode = 'playing'; playStart = now; }   // a short beat after landing
+      }
+      if (mode === 'playing') {
+        const t = Math.min(1, (now - playStart) / PLAY_MS);
+        r = 1 - (1 - t) * (1 - t);                    // play from fully closed, starting briskly
+        if (t >= 1) mode = 'open';
+      }
+      if (mode === 'open') {                          // stays open until you scroll back up past the block yourself
+        if (closedBottom > vh) mode = 'normal'; else r = 1;
+      }
+      strip.style.setProperty('--r', ease(r).toFixed(3));
+      strip.style.setProperty('--hh', (nat * ease(r)).toFixed(1) + 'px');
+      figs.forEach((f, i) => {
+        const a = Math.min(1, Math.max(0, (r - (i % cols) * .06 - .15) / .55));
+        f.style.setProperty('--a', ease(a).toFixed(3));
+      });
+      if (mode === 'jumping' || mode === 'playing') queue();   // keep ticking while the jump settles and the opening plays
+    };
+    const queue = () => { if (!tick) { tick = true; requestAnimationFrame(update); } };
+    addEventListener('scroll', () => { lastMove = performance.now(); queue(); }, { passive: true });
+    addEventListener('resize', () => { measure(); queue(); });
+    document.querySelectorAll('a[href^="#"]').forEach(a => a.addEventListener('click', () => {
+      mode = a.getAttribute('href') === '#misc' ? 'jumping' : 'normal';
+      jumpStart = lastMove = performance.now(); landedAt = 0; queue();
+    }));
+    measure(); update();
+  }
+
 </script>
 <script src="fluid.js" defer></script>
 </body>
