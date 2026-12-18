@@ -191,6 +191,18 @@
   .misc dt { font: 500 12px/1.9 var(--mono); text-transform: uppercase; letter-spacing: .12em; color: var(--blush); }
   .misc dd { margin: 0; }
   .misc-text { max-width: 760px; margin: 0; font-size: 17px; line-height: 1.75; color: #eef2f8; }
+  /* Misc photo gallery */
+  .misc-strip { display: grid; grid-template-columns: repeat(6, 1fr); gap: 16px; margin-top: 72px; padding-bottom: 56px; }
+  .misc-strip figure { margin: 0; opacity: 0; transform: translateY(40px); transition: opacity .8s ease, transform .9s cubic-bezier(.2,.7,.2,1); transition-delay: calc(var(--i) * 90ms); }
+  .misc-strip figure:nth-child(even) { --dy: 56px; }
+  .misc-strip.shown figure { opacity: 1; transform: translateY(var(--dy, 0px)); }
+  .misc-strip .frame, .misc-strip img { display: block; width: 100%; aspect-ratio: 2/3; height: auto; object-fit: cover; border-radius: 3px; transition: transform .5s cubic-bezier(.2,.7,.2,1), box-shadow .5s ease; }
+  .misc-strip figure:hover img { transform: scale(1.04); box-shadow: 0 22px 40px -18px rgba(0,0,0,.6); }
+  @media (max-width: 900px) {
+    .misc-strip { grid-template-columns: repeat(2, 1fr); gap: 14px; margin-top: 48px; padding-bottom: 36px; }
+    .misc-strip figure:nth-child(even) { --dy: 36px; }
+  }
+  @media (prefers-reduced-motion: reduce) { .misc-strip figure { opacity: 1; transform: none !important; transition: none; } }
 
   /* Contact — back to clay */
   #contact { background: var(--blush); }
@@ -453,7 +465,15 @@
   <!-- ===== Misc ===== -->
   <section class="panel" id="misc">
     <div class="sec-head"><div><span class="eyebrow">04 — Off the clock</span><h2>Misc</h2></div><svg class="motif" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M32 3c1.5 0 1.5 3 1.5 5v13L32 24l-1.5-3V8c0-2 0-5 1.5-5z"/><path d="M30.5 11 20 16v1.5l10.5-2.5M33.5 11 44 16v1.5l-10.5-2.5"/><path d="M30.5 20.5 26.5 23v1l5.5-1.5 5.5 1.5v-1l-4-2.5"/><rect x="6" y="38" width="22" height="15" rx="2"/><path d="M12 38l2-3h6l2 3"/><circle cx="17" cy="45.5" r="4.5"/><circle cx="24.5" cy="41.2" r=".6"/><rect x="37" y="40" width="21" height="15" rx="2"/><path d="M43 40v-3a1 1 0 0 1 1-1h7a1 1 0 0 1 1 1v3M43 40v15M52 40v15"/></svg></div>
-    <p class="misc-text">Outside the lab, I’m usually behind a camera (I love filming at the airshow!). I also paint, play the piano, and spend more hours than I’d like to admit in flight simulators. I love exploring places I’ve never been, and my biggest dream is to go deep diving one day.</p>
+    <p class="misc-text">Outside the lab, I’m usually behind a camera (I love astrophotography and filming at the airshow!). I also paint, play the piano, and spend more hours than I’d like to admit in flight simulators. I love exploring places I’ve never been, and my biggest dream is to go deep diving one day.</p>
+    <div class="misc-strip">
+      <figure style="--i:0"><img src="images/misc/milky-way.jpg" alt="Milky Way over a lake at night" loading="lazy" width="640" height="960"></figure>
+      <figure style="--i:1"><img src="images/misc/blue-angels.jpg" alt="Blue Angels F/A-18 pulling vapor" loading="lazy" width="640" height="960"></figure>
+      <figure style="--i:2"><img src="images/misc/teton-barn.jpg" alt="Barn below snowy mountain peaks at dusk" loading="lazy" width="640" height="960"></figure>
+      <figure style="--i:3"><img src="images/misc/aerobatics.jpg" alt="Aerobatic plane seen past a red propeller" loading="lazy" width="640" height="960"></figure>
+      <figure style="--i:4"><img src="images/misc/salt-lake.jpg" alt="Causeway between blue and pink salt lake water" loading="lazy" width="640" height="960"></figure>
+      <figure style="--i:5"><img src="images/misc/p51.jpg" alt="P-51 Mustang climbing through clouds" loading="lazy" width="640" height="960"></figure>
+    </div>
   </section>
 
   <!-- ===== Contact ===== -->
@@ -494,6 +514,9 @@
   };
   const queuePub = () => { if (!pubTick) { pubTick = true; requestAnimationFrame(focusPub); } };
   addEventListener('scroll', queuePub, { passive: true }); addEventListener('resize', queuePub); focusPub();
+  // Misc gallery: fade the photos in when the strip scrolls into view
+  const strip = document.querySelector('.misc-strip');
+  if (strip) new IntersectionObserver((es, o) => es.forEach(e => { if (e.isIntersecting) { strip.classList.add('shown'); o.disconnect(); } }), { threshold: .15 }).observe(strip);
 </script>
 <script src="fluid.js" defer></script>
 </body>
